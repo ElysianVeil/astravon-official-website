@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Astravon Sovereign Dashboard - Private Empire Command Center">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astravon Dashboard | Supreme Sovereign</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+
+    <!-- Local API Manager Styles -->
+    <style>
+        .api-control {
+            background: #0b0c10;
+            border: 1px solid #1f2833;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            color: #c5c6c7;
+        }
+        .api-control h2 {
+            color: #66fcf1;
+            margin-bottom: 10px;
+        }
+        .api-buttons button {
+            background: #45a29e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .api-buttons button:hover {
+            background: #66fcf1;
+            color: #0b0c10;
+        }
+        .api-card {
+            border: 1px solid #1f2833;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            background: #1f2833;
+        }
+        .api-card h3 { color: #66fcf1; }
+        .api-card p { margin: 4px 0; }
+        .status-green { color: #00ff7f; }
+        .status-red { color: #ff4d4d; }
+    </style>
+</head>
+<body>
+    <div id="dashboard-container">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div class="sovereign-identity">
+                <img src="../images/emblem.svg" alt="Astravon Emblem" class="sovereign-emblem">
+                <div>
+                    <h1>Supreme Sovereign Console</h1>
+                    <p class="rank">House of Astravon Command Interface</p>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn btn-secondary">Logout</button>
+        </header>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard-main">
+
+            <!-- EMPIRE OVERVIEW -->
+            <section class="empire-overview">
+                <h2 class="heading">Empire Divisions Overview</h2>
+                <div class="card-grid">
+                    <div class="division-card">
+                        <h3>Astravon AGI</h3>
+                        <p>The intelligence core managing autonomous systems, strategic analysis, and global knowledge processing.</p>
+                        <span class="status active">Active</span>
+                    </div>
+
+                    <div class="division-card">
+                        <h3>Astravon Blockchain</h3>
+                        <p>The financial engine of the empire, overseeing Astravon Coin, digital ledgers, and secure economic protocols.</p>
+                        <span class="status active">Active</span>
+                    </div>
+
+                    <div class="division-card">
+                        <h3>Astravon Biotech</h3>
+                        <p>Researching DNA reprogramming, immortality engineering, and regenerative medicine.</p>
+                        <span class="status development">In Development</span>
+                    </div>
+
+                    <div class="division-card">
+                        <h3>Astravon OS</h3>
+                        <p>Operating system of the empire — AI-enhanced, secure, and sovereign-controlled.</p>
+                        <span class="status stable">Stable</span>
+                    </div>
+
+                    <div class="division-card">
+                        <h3>Nebula Notes</h3>
+                        <p>Knowledge engine for all Astravon documentation, intelligence logs, and research archives.</p>
+                        <span class="status active">Active</span>
+                    </div>
+
+                    <div class="division-card">
+                        <h3>Astravon Force</h3>
+                        <p>Cyber and physical defense division ensuring total sovereignty and territorial security.</p>
+                        <span class="status formation">Formation</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EMPIRE OPERATIONS CONTROL -->
+            <section class="api-control">
+                <h2>🚀 Empire Operations Control (API Manager)</h2>
+
+                <div class="api-buttons">
+                    <button onclick="startAll()">Start All APIs</button>
+                    <button onclick="stopAll()">Stop All APIs</button>
+                    <button onclick="refreshStatus()">Refresh Status</button>
+                </div>
+
+                <div id="apiStatus"></div>
+            </section>
+
+            <!-- ANALYTICS SECTION -->
+            <section class="analytics-section">
+                <h2 class="heading">Empire Analytics & Performance</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Technology Expansion Rate</h3>
+                        <canvas id="expansionChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Operational Efficiency</h3>
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Resource Allocation</h3>
+                        <canvas id="resourceChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECENT DECREE / LOGS -->
+            <section class="decree-section">
+                <h2 class="heading">Recent Decrees & Logs</h2>
+                <ul class="decree-log">
+                    <li><strong>[System]</strong> Astravon Blockchain v0.5 Core verified integrity — <em>OK</em>.</li>
+                    <li><strong>[Directive]</strong> Initiated AstravonOS kernel rework for AI-native optimization.</li>
+                    <li><strong>[Research]</strong> New CRISPR variant tested in Astravon Biotech Regeneration Lab.</li>
+                    <li><strong>[Expansion]</strong> Nebula Notes integrated with Astravon Intelligence prototype.</li>
+                </ul>
+            </section>
+
+            <!-- SECURITY NOTICE -->
+            <section class="security-warning">
+                <p>⚠️ Access Restricted: This dashboard is reserved for the <strong>Supreme Sovereign</strong>. Unauthorized access will be traced and logged within Astravon Blockchain.</p>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p class="small">© House of Astravon | Sovereign Technologies Division</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../dashboard.js"></script>
+
+    <!-- API Manager Integration -->
+    <script>
+        const API_BASE = "http://127.0.0.1:8080";
+
+        async function startAll() {
+            await fetch(`${API_BASE}/apis/start_all`, { method: "POST" });
+            refreshStatus();
+        }
+
+        async function stopAll() {
+            await fetch(`${API_BASE}/apis/stop_all`, { method: "POST" });
+            refreshStatus();
+        }
+
+        async function refreshStatus() {
+            const res = await fetch(`${API_BASE}/apis/status`);
+            const data = await res.json();
+            const container = document.getElementById("apiStatus");
+            container.innerHTML = "";
+            data.forEach(api => {
+                const div = document.createElement("div");
+                div.className = "api-card";
+                div.innerHTML = `
+                    <h3>${api.name}</h3>
+                    <p>Port: ${api.port}</p>
+                    <p>Status: ${api.running ? "<span class='status-green'>🟢 Running</span>" : "<span class='status-red'>🔴 Stopped</span>"}</p>
+                    <button onclick="restartAPI('${api.name}')">Restart</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        async function restartAPI(name) {
+            await fetch(`${API_BASE}/apis/restart/${name}`, { method: "POST" });
+            refreshStatus();
+        }
+
+        refreshStatus();
+    </script>
+</body>
+</html>

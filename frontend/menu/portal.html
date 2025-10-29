@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astravon Portal | Access Gateway</title>
+  <link rel="stylesheet" href="../styles/styles.css">
+
+  <style>
+    /* ======== PORTAL CUSTOM STYLES ======== */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(to bottom right, #0f0f1c, #1a1a2e, #2c3e50);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .portal-container {
+      background: rgba(17, 17, 34, 0.85);
+      border: 1px solid #FFD700;
+      border-radius: 1.5rem;
+      box-shadow: 0 0 2rem rgba(255, 215, 0, 0.2);
+      width: 90%;
+      max-width: 420px;
+      padding: 3rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .portal-logo {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 2rem;
+      color: #FFD700;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 0.8rem;
+      border: 1px solid #339af0;
+      background: #1a1a2e;
+      color: #fff;
+      font-size: 1.5rem;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      border-color: #FFD700;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .toggle {
+      margin-top: 2rem;
+      font-size: 1.4rem;
+    }
+
+    .toggle a {
+      color: #FFD700;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      text-align: center;
+      width: 100%;
+      font-size: 1.2rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PORTAL ================= -->
+  <div class="portal-container">
+    <img src="../images/emblem.svg" alt="Astravon Emblem" class="portal-logo">
+    <h1>🔐 Astravon Portal</h1>
+
+    <!-- ======= LOGIN FORM ======= -->
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email / Username</label>
+        <input type="text" id="loginEmail" name="loginEmail" placeholder="Enter your Astravon ID" required>
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="loginPassword" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Login</button>
+
+      <p class="toggle">Don't have an account? <a id="showSignup">Sign up</a></p>
+    </form>
+
+    <!-- ======= SIGNUP FORM ======= -->
+    <form id="signupForm" class="hidden">
+      <div class="form-group">
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" name="signupName" placeholder="Enter full name" required>
+      </div>
+      <div class="form-group">
+        <label for="signupEmail">Email</label>
+        <input type="email" id="signupEmail" name="signupEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="signupPassword">Password</label>
+        <input type="password" id="signupPassword" name="signupPassword" placeholder="Create a password" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Sign Up</button>
+
+      <p class="toggle">Already have an account? <a id="showLogin">Login</a></p>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 House Astravon | Secure Command Gateway</p>
+  </footer>
+
+  <script>
+    // ======== FORM TOGGLE SCRIPT ========
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const showSignup = document.getElementById('showSignup');
+    const showLogin = document.getElementById('showLogin');
+
+    showSignup.addEventListener('click', () => {
+      loginForm.classList.add('hidden');
+      signupForm.classList.remove('hidden');
+    });
+
+    showLogin.addEventListener('click', () => {
+      signupForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    });
+
+    // ======== SIMPLE AUTH PLACEHOLDER ========
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (username === "sovereign@astravon.com" && password === "SupremeAccess") {
+        alert("Access Granted — Welcome Supreme Sovereign.");
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Invalid credentials. Access Denied.");
+      }
+    });
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert("Account creation simulated. You may now log in.");
+      signupForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
